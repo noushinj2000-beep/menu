@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منوی دیجیتال کافه دارچین</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+<style>
+:root{--site-primary:#31564b;--site-secondary:#e8c99a;--site-background:#f7f4ed;--site-on-primary:#fff;--site-on-secondary:#30251a;--site-on-background:#242c27;--site-font-body:"Vazirmatn",Tahoma,Arial,sans-serif;--site-font-heading:"Vazirmatn",Tahoma,Arial,sans-serif;--site-heading-scale:1;--site-spacing-scale:1;--site-radius-scale:1;--site-decoration-opacity:1}
+*{box-sizing:border-box}body{margin:0;background:light-dark(var(--site-background),#18211d);color:light-dark(var(--site-on-background),#f2eee5);font-family:var(--site-font-body)}
+#app{min-height:100vh;background-color:var(--site-background);color:var(--site-on-background);border-radius:0}
+header{background:var(--site-primary);color:var(--site-on-primary);padding:26px 5vw 30px}
+.top{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:50%;background:var(--site-secondary);color:#31564b;display:grid;place-items:center;font-size:25px}
+h1{font-size:calc(27px * var(--site-heading-scale));margin:0 0 5px}header p{margin:0;color:#e3e9e4;font-size:13px}
+.pill{border:1px solid #ffffff70;border-radius:30px;padding:8px 14px;font-size:12px}
+main{max-width:1100px;margin:auto;padding:28px 5vw 70px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-bottom:26px}
+.hero-card{background:#e8c99a;border-radius:22px;padding:24px;color:#33281d;min-height:150px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.hero-card small{letter-spacing:1px}.hero-card strong{font-size:24px;margin:9px 0}.hero-card span{font-size:13px}
+.hero-art{background:linear-gradient(135deg,#d9e0d2,#a8b8a2);border-radius:22px;display:grid;place-items:center;font-size:74px;min-height:150px}
+.search{width:100%;border:1px solid #d8d5ca;background:light-dark(#fff,#26332d);color:inherit;border-radius:14px;padding:15px 18px;font:inherit;margin:2px 0 22px;outline-color:var(--site-primary)}
+.categories{display:flex;gap:9px;overflow:auto;padding-bottom:15px;margin-bottom:10px}
+.cat{border:1px solid #d8d5ca;background:transparent;color:inherit;padding:9px 16px;border-radius:30px;white-space:nowrap;cursor:pointer;font:inherit;font-size:13px}
+.cat.active{background:var(--site-primary);color:white;border-color:var(--site-primary)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:15px 0}
+.section-head h2{font-size:calc(21px * var(--site-heading-scale));margin:0}.section-head span{font-size:12px;color:#7b817a}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:light-dark(#fff,#26332d);border:1px solid light-dark(#ebe7dd,#39483f);border-radius:18px;overflow:hidden;position:relative}
+.photo{height:150px;background:#eee7da;display:grid;place-items:center;font-size:62px}
+.info{padding:14px}.titleline{display:flex;justify-content:space-between;gap:8px;align-items:start}.titleline h3{margin:0;font-size:16px}.price{font-weight:bold;color:var(--site-primary);white-space:nowrap}
+.desc{font-size:12px;line-height:1.9;color:light-dark(#777d76,#c1c9c1);margin:9px 0 12px;min-height:42px}
+.tags{display:flex;gap:6px}.tag{font-size:10px;border-radius:20px;padding:5px 9px;background:#f5ead7;color:#75532c}.tag.green{background:#e2eee6;color:#315d46}
+.empty{padding:40px;text-align:center;display:none}
+footer{text-align:center;padding:22px;color:#7c827b;font-size:12px}
+.admin{position:fixed;bottom:18px;left:18px;background:var(--site-primary);color:white;border:0;border-radius:30px;padding:12px 18px;font:inherit;box-shadow:0 5px 18px #0002;cursor:pointer}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.panel{width:min(520px,100%);background:light-dark(#fff,#26332d);color:inherit;border-radius:20px;padding:22px;max-height:90vh;overflow:auto}
+.panel h2{margin-top:0}.panel label{display:block;font-size:13px;margin:12px 0 5px}.panel input,.panel select{width:100%;padding:11px;border:1px solid #ccc;border-radius:9px;background:transparent;color:inherit;font:inherit}
+.actions{display:flex;gap:9px;margin-top:18px}.btn{border:0;border-radius:10px;padding:11px 16px;font:inherit;cursor:pointer}.primary{background:var(--site-primary);color:white}.muted{background:#e9e6de;color:#333}
+.admin-list{font-size:13px}.admin-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;padding:10px 0;gap:8px}.admin-row button{border:0;background:#f3e7d8;border-radius:8px;padding:7px;cursor:pointer}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.hero-art{min-height:110px}.grid{grid-template-columns:repeat(2,1fr)}.photo{height:125px}}
+@media(max-width:460px){.grid{grid-template-columns:1fr 1fr;gap:10px}.photo{height:105px;font-size:48px}.info{padding:11px}.titleline{display:block}.price{display:block;margin-top:7px}.desc{font-size:11px;min-height:54px}.top{align-items:flex-start}.pill{font-size:10px}}
+</style></head>
+<body><div id="app">
+<header><div class="top"><div class="brand"><div class="logo">☕</div><div><h1>کافه دارچین</h1><p>طعم لحظه‌های خوب</p></div></div><div class="pill">منوی دیجیتال · همیشه تازه</div></div></header>
+<main>
+<div class="hero"><div class="hero-card"><small>پیشنهاد ویژه امروز</small><strong>لاته کاراملی</strong><span>ترکیب اسپرسوی تازه با شیر بخار داده‌شده و کارامل دست‌ساز</span></div><div class="hero-art">🥐☕</div></div>
+<input class="search" id="search" placeholder="🔎  جست‌وجو در منو...">
+<div class="categories" id="categories"></div>
+<div class="section-head"><h2 id="heading">همه محصولات</h2><span id="count"></span></div>
+<div class="grid" id="products"></div><div class="empty" id="empty">محصولی با این مشخصات پیدا نشد.</div>
+</main><footer>با عشق آماده می‌شود · کافه دارچین</footer>
+<button class="admin" id="adminBtn">⚙ مدیریت منو</button>
+<div class="modal" id="modal"><div class="panel"><div id="adminView"><h2>مدیریت منو</h2><p style="font-size:12px;color:#888">این پنل نمایشی است؛ تغییرات در همین پیش‌نمایش ذخیره می‌شوند.</p><div class="actions"><button class="btn primary" id="addBtn">＋ افزودن محصول</button><button class="btn muted" id="closeBtn">بستن</button></div><div class="admin-list" id="adminList"></div></div>
+<div id="formView" style="display:none"><h2 id="formTitle">افزودن محصول</h2><label>نام محصول</label><input id="pname"><label>دسته‌بندی</label><select id="pcat"><option>قهوه گرم</option><option>نوشیدنی سرد</option><option>کیک و دسر</option><option>میان‌وعده</option></select><label>قیمت (تومان)</label><input id="pprice" type="number"><label>توضیحات کوتاه</label><input id="pdesc"><label>ایموجی تصویر (نمونه اولیه)</label><input id="pemoji" maxlength="4"><div class="actions"><button class="btn primary" id="saveBtn">ذخیره</button><button class="btn muted" id="cancelBtn">انصراف</button></div></div>
+</div></div></div>
+<script>
+let items=[
+{id:1,name:"اسپرسو",cat:"قهوه گرم",price:85000,desc:"قهوه‌ای غلیظ با عطر و کرمای ماندگار.",emoji:"☕",tag:"پرفروش",active:true},
+{id:2,name:"لاته کاراملی",cat:"قهوه گرم",price:145000,desc:"اسپرسو، شیر تازه و سس کارامل دست‌ساز.",emoji:"🥛",tag:"پیشنهاد روز",active:true},
+{id:3,name:"کاپوچینو",cat:"قهوه گرم",price:125000,desc:"اسپرسو با فوم شیر لطیف و مخملی.",emoji:"☕",tag:"",active:true},
+{id:4,name:"آیس آمریکانو",cat:"نوشیدنی سرد",price:110000,desc:"قهوه خنک و شفاف؛ انتخاب روزهای گرم.",emoji:"🧊",tag:"جدید",active:true},
+{id:5,name:"لیموناد خانگی",cat:"نوشیدنی سرد",price:95000,desc:"ترکیب لیموی تازه، نعناع و یخ.",emoji:"🍋",tag:"",active:true},
+{id:6,name:"چیزکیک",cat:"کیک و دسر",price:155000,desc:"چیزکیک لطیف با پایه بیسکوییتی.",emoji:"🍰",tag:"پرفروش",active:true},
+{id:7,name:"براونی شکلاتی",cat:"کیک و دسر",price:135000,desc:"براونی گرم با بافت مرطوب و شکلات تلخ.",emoji:"🍫",tag:"جدید",active:true},
+{id:8,name:"ساندویچ پنینی",cat:"میان‌وعده",price:185000,desc:"نان تست‌شده با پنیر و سبزیجات تازه.",emoji:"🥪",tag:"",active:true}
+];
+let category="همه",editId=null;
+const fmt=n=>Number(n).toLocaleString("fa-IR")+" تومان";
+function renderCats(){let cats=["همه",...new Set(items.map(x=>x.cat))];document.getElementById("categories").innerHTML=cats.map(c=>`<button class="cat ${c===category?"active":""}" data-cat="${c}">${c}</button>`).join("");document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>{category=b.dataset.cat;render()})}
+function render(){renderCats();let q=document.getElementById("search").value.trim().toLowerCase();let shown=items.filter(x=>x.active&&(category==="همه"||x.cat===category)&&(`${x.name} ${x.desc} ${x.cat}`).toLowerCase().includes(q));document.getElementById("heading").textContent=category==="همه"?"همه محصولات":category;document.getElementById("count").textContent=shown.length+" محصول";document.getElementById("products").innerHTML=shown.map(x=>`<article class="card"><div class="photo">${x.emoji}</div><div class="info"><div class="titleline"><h3>${x.name}</h3><span class="price">${fmt(x.price)}</span></div><p class="desc">${x.desc}</p><div class="tags">${x.tag?`<span class="tag ${x.tag==="پرفروش"?"green":""}">${x.tag}</span>`:""}<span class="tag">${x.cat}</span></div></div></article>`).join("");document.getElementById("empty").style.display=shown.length?"none":"block"}
+document.getElementById("search").addEventListener("input",render);
+const modal=document.getElementById("modal");function openAdmin(){modal.style.display="flex";showAdmin()}function showAdmin(){document.getElementById("adminView").style.display="block";document.getElementById("formView").style.display="none";document.getElementById("adminList").innerHTML=items.map(x=>`<div class="admin-row"><span>${x.name} · ${fmt(x.price)} ${x.active?"":"(غیرفعال)"}</span><span><button onclick="editItem(${x.id})">ویرایش</button> <button onclick="toggleItem(${x.id})">${x.active?"غیرفعال":"فعال"}</button></span></div>`).join("")}
+function editItem(id){let x=items.find(a=>a.id===id);editId=id;document.getElementById("formTitle").textContent="ویرایش محصول";pname.value=x.name;pcat.value=x.cat;pprice.value=x.price;pdesc.value=x.desc;pemoji.value=x.emoji;document.getElementById("adminView").style.display="none";document.getElementById("formView").style.display="block"}
+function toggleItem(id){let x=items.find(a=>a.id===id);x.active=!x.active;showAdmin();render()}
+document.getElementById("adminBtn").onclick=openAdmin;document.getElementById("closeBtn").onclick=()=>modal.style.display="none";
+document.getElementById("addBtn").onclick=()=>{editId=null;["pname","pprice","pdesc","pemoji"].forEach(id=>document.getElementById(id).value="");document.getElementById("formTitle").textContent="افزودن محصول";document.getElementById("adminView").style.display="none";document.getElementById("formView").style.display="block"};
+document.getElementById("cancelBtn").onclick=showAdmin;
+document.getElementById("saveBtn").onclick=()=>{let data={name:pname.value.trim(),cat:pcat.value,price:+pprice.value,desc:pdesc.value.trim(),emoji:pemoji.value||"☕",active:true,tag:""};if(!data.name||!data.price)return alert("نام و قیمت را وارد کنید.");if(editId){Object.assign(items.find(x=>x.id===editId),data)}else{data.id=Date.now();items.push(data)}showAdmin();render()};
+modal.addEventListener("click",e=>{if(e.target===modal)modal.style.display="none"});render();
+</script></body></html>
